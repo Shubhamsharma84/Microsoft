@@ -60,7 +60,8 @@ If neither is configured, the application will show an error and AI features wil
 
 ### Azure deployment
 
-The project is built to run on **Azure** and uses **Azure AI (Azure OpenAI)**.
+The project is built to run on **Azure** and uses **Azure AI (Azure OpenAI)**.  
+**→ Step-by-step using the portal: [AZURE_PORTAL_SETUP.md](./AZURE_PORTAL_SETUP.md)** (uses [Azure Portal](https://ms.portal.azure.com/#home)).
 
 1. **Azure OpenAI**  
    Create an Azure OpenAI resource and a chat model deployment (e.g. gpt-4o). Note the endpoint, API key, and deployment name.
