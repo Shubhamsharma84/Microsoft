@@ -1,0 +1,6 @@
+{
+  "name": "Avi -AI Test Engineer Assistant",
+  "description": "An intelligent assistant leveraging AI to help software engineers generate test cases, identify potential bugs, and devise testing strategies using Gemini.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
