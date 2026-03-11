@@ -1,0 +1,25 @@
+{
+  "name": "stlc-ai-api",
+  "version": "1.0.0",
+  "description": "Azure Functions API for AI Test Engineer Assistant - Azure OpenAI backend",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "rimraf dist",
+    "start": "func start",
+    "prestart": "npm run build"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0"
+  },
+  "devDependencies": {
+    "@azure/functions": "^4.0.0",
+    "@types/node": "^20.0.0",
+    "rimraf": "^5.0.5",
+    "typescript": "~5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

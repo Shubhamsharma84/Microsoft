@@ -3,9 +3,19 @@
 
 ## Overview
 
-The AI Test Engineer Assistant is an intelligent web application designed to help software engineers, QA professionals, and testers in various stages of the software testing lifecycle. By leveraging the power of Google's Gemini AI, this assistant can generate test cases, identify potential bugs, suggest testing strategies, analyze websites, and provide guidance on automation and reporting.
+The AI Test Engineer Assistant is an intelligent web application designed to help software engineers, QA professionals, and testers in various stages of the software testing lifecycle. It uses **Azure AI (Azure OpenAI)** when deployed to Azure, or Google Gemini for local development. The assistant can generate test cases, identify potential bugs, suggest testing strategies, analyze websites, and provide guidance on automation and reporting.
 
 The application features a "Test Life Cycle Assistant" visual guide at the top, helping users align the AI's capabilities with their current testing needs.
+
+---
+
+## Hackathon compliance (Azure Hackathon)
+
+| Requirement | How this project complies |
+|-------------|---------------------------|
+| **AI technology** | **Azure AI** – Backend uses **Azure OpenAI** (Azure AI) for all test-insight generation when `VITE_API_URL` points to the Azure Function. Optionally developed with **GitHub Copilot (Agent Mode)** in VS Code. |
+| **Azure deployment** | **Azure AI** (OpenAI in Azure), **Azure Functions** (Node.js API), frontend deployable to **Azure Static Web Apps** or **Azure App Service**. Optional: **Azure Database** (e.g. Cosmos DB / Table Storage) for saving sessions. |
+| **GitHub** | Code lives in a **public GitHub repository**. Developed in **VS Code**; **GitHub Copilot** can be used for development. |
 
 ## Features
 
@@ -31,19 +41,44 @@ This application is designed to run directly in a modern web browser.
 
 ### Environment Variables
 
-**Crucial:** The application requires a Google Gemini API Key to function.
+**Two modes:**
 
-*   `API_KEY`: This API key **must** be set as an environment variable named `API_KEY` in the execution environment where the application's JavaScript (specifically `services/geminiService.ts`) will run.
-    *   **How this is typically handled**: For web applications like this, if deployed to a static hosting platform or a serverless environment, the `API_KEY` would be configured in that platform's environment variable settings.
-    *   **For local development/testing (if using a local server that processes JS):** You would set this environment variable in your terminal before starting your development server, or using a `.env` file with a tool like `dotenv` if you were using a Node.js-based build system (which this current setup does not explicitly use for the `index.html` file itself).
-    *   **Important**: The `process.env.API_KEY` access in the code assumes this variable is made available to the JavaScript runtime. **Do not hardcode your API key directly into the client-side JavaScript files.**
+1. **Azure backend (recommended for production)**  
+   Set `VITE_API_URL` to your Azure Function base URL (e.g. `https://your-app.azurewebsites.net/api`). The frontend will call the Azure Function, which uses **Azure OpenAI**. No API key is needed in the browser. Copy `.env.example` to `.env` and set `VITE_API_URL` before building.
+
+2. **Local / Gemini**  
+   Set `GEMINI_API_KEY` in your environment (or in Vite's env). The app will call Gemini directly. Use when running locally without the Azure Functions API.
+
+See `.env.example` for variable names. **Do not hardcode API keys in client-side code.**
 
 ### Running the Application
 
-1.  Ensure the `API_KEY` is correctly configured in your execution environment.
-2.  Open the `index.html` file in your web browser.
+1. **With Azure backend:** Set `VITE_API_URL` and run the API (see [Azure deployment](#azure-deployment) below). Build the frontend (`npm run build`) and serve the `dist` folder or deploy to Azure Static Web Apps.
+2. **With Gemini:** Set `GEMINI_API_KEY`, then `npm run dev` (or open the app in a browser with the key configured).
 
-If the `API_KEY` is not correctly set up or accessible, the application will display an error message, and AI features will not work.
+If neither is configured, the application will show an error and AI features will not work.
+
+### Azure deployment
+
+The project is built to run on **Azure** and uses **Azure AI (Azure OpenAI)**.
+
+1. **Azure OpenAI**  
+   Create an Azure OpenAI resource and a chat model deployment (e.g. gpt-4o). Note the endpoint, API key, and deployment name.
+
+2. **API (Azure Functions)**  
+   - In the repo: `cd api`, then `npm install` and `npm run build`.  
+   - Set in Azure Function App settings (or `local.settings.json` for local):  
+     `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT_NAME`.  
+   - Deploy the `api` folder to an Azure Function App (Node.js, v4).  
+   - Note the Function App URL (e.g. `https://<app-name>.azurewebsites.net`). The route is `/api/generate-insights` (POST).
+
+3. **Frontend**  
+   - Set `VITE_API_URL` to the Function App API base, e.g. `https://<app-name>.azurewebsites.net/api`.  
+   - Run `npm run build` in the repo root.  
+   - Deploy the `dist` output to **Azure Static Web Apps** or **Azure App Service** (static site).
+
+4. **Optional – Azure Database**  
+   You can add Azure Cosmos DB or Azure Table Storage to the Function App to store test-case sessions or user data.
 
 ## How to Use
 
