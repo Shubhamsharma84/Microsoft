@@ -4,6 +4,62 @@ Use **[Azure Portal](https://ms.portal.azure.com/#home)** to create and configur
 
 ---
 
+## Step 0: Register Cognitive Services (do this first)
+
+If you see **"No available items"** for Resource group or a message about **Cognitive Services resource type** not registered, follow these steps in the Azure Portal.
+
+### 0.1 Open Subscriptions
+
+1. Go to **[Azure Portal](https://ms.portal.azure.com/#home)**.
+2. In the **top search bar** (where it says "Search resources, services, and docs"), type **Subscriptions**.
+3. Click **Subscriptions** in the results (under "Services" or "Resources").
+
+### 0.2 Select your subscription
+
+4. In the list, click the **subscription** you want to use (e.g. **EOXOPD - Privacy and Diagnostics**).
+5. The subscription’s overview page opens.
+
+### 0.3 Open Resource providers
+
+6. In the **left menu** of the subscription page, find **Settings**.
+7. Under **Settings**, click **Resource providers**.
+
+### 0.4 Register Microsoft.CognitiveServices
+
+8. In the **Search** box on the Resource providers page, type **Cognitive**.
+9. Find **Microsoft.CognitiveServices** in the list.
+10. Click the **checkbox** on the left of **Microsoft.CognitiveServices**.
+11. At the **top** of the list, click **Register**.
+12. Wait until the **Status** column for **Microsoft.CognitiveServices** shows **Registered** (can take 1–2 minutes). You may need to click **Refresh**.
+13. (Optional) Also register **Microsoft.Web** if you will create Function App / Static Web Apps from the portal—search **Web**, select **Microsoft.Web**, click **Register**, and wait for Status = **Registered**.
+
+### 0.5 Create a resource group (simple steps)
+
+14. You should be on **Create a resource group** (or: search **Resource groups** → **+ Create**).
+15. **Basics** tab:
+    - **Subscription \*** — leave as is (e.g. EOXOPD - Privacy and Diagnostics).
+    - **Resource group name \*** — type a name (e.g. **rg-stlc-assistant**). Use only letters, numbers, hyphens, underscores.
+    - **Region \*** — leave as is (e.g. East US) or choose another.
+16. Click the **Review + create** tab.
+17. Click **Create**.
+18. Use this resource group when creating Azure OpenAI, Function App, and Static Web App.
+
+After this, you can continue to **Section 1** to create the Azure OpenAI resource; the Resource group dropdown should now show your resource group.
+
+### If you see "Validation failed" on Review + create
+
+Do these steps in order:
+
+1. Click the **Basics** tab (the one with the red X).
+2. In **Resource group name**, clear the box and type again: **rg-stlc-assistant** (or **rg-stlc-assistant-2** if the first might already exist).
+3. Click somewhere outside the name box (so the field is saved).
+4. Click the **Review + create** tab.
+5. If the red X on Basics is gone, click **Create**.
+6. If the red X is still there: search **Resource groups** in the top bar → open it → see if **rg-stlc-assistant** already exists. If yes, use a new name (e.g. **rg-stlc-assistant-2**) on the Basics tab and repeat from step 2.
+7. If you see **"You do not have permissions to create resource groups under subscription..."**: your account cannot create resource groups in that subscription. **Option A:** On the same page, open the **Subscription** dropdown and choose a different subscription (e.g. a personal or Visual Studio subscription) where you have **Owner** or **Contributor** role, then try again. **Option B:** Ask your Azure admin to grant you **Contributor** (or **Owner**) on that subscription, or to create the resource group **rg-stlc-assistant** for you.
+
+---
+
 ## 1. Create Azure OpenAI resource
 
 1. In [Azure Portal](https://ms.portal.azure.com/#home), search **"Azure OpenAI"** in the top search bar.
